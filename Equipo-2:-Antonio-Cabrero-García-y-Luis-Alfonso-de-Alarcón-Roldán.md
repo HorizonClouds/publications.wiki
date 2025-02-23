@@ -1,5 +1,3 @@
-# Equipo 2: Antonio Cabrero García y Luis Alfonso de Alarcón Roldán
-
 **Equipos:**
 
 - Equipo 1: Alex García Lanero y José Antonio Medina García
