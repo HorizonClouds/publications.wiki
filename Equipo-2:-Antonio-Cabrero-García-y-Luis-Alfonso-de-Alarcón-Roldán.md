@@ -100,13 +100,6 @@ El microservicio de publicaciones de experiencias, Publications, consta de tres 
 ## Esquemas
 
 ![FIS_Horizons_Schemas](https://github.com/user-attachments/assets/e07e6c3b-07ff-4e3f-9419-1176008e98dd)
-. Características del microservicio
-El microservicio de Publications hace uso de servicios externos por los cuales guarda los datos en la nube, gestiona una cola de mensajes y autentica a los usuarios. Estos servicios son los definidos a continuación:
-1. MongoDB (Base de Datos)
-MongoDB es el motor de base de datos NoSQL empleada para guardar información vinculada al módulo de Publications (publicaciones, comentarios y reacciones) de los usuarios.
-También hemos integrado Mongo Atlas, lo que permite que los datos se almacenen directamente en los servidores de Mongo en la nube. Contamos con un enlace en nuestro archivo .env que nos facilita el acceso a la cuenta específica donde se encuentran los datos. Además, hemos establecido dos bases de datos distintas: una para desarrollo y otra para pruebas, como se muestra en la imagen.
-
-
 
 ## Características del microservicio
 El microservicio de Publications hace uso de servicios externos que le permiten guardar sus datos en la nube, gestionar una cola de mensajes y autenticar a los usuarios. Estos servicios son los definidos a continuación:
