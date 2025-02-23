@@ -117,7 +117,7 @@ Configuración de Kafka:
 
 •	kafkaEnabled: true
 
-•	kafkaBroker: localhost:9092 (PENDIENTE !! COMPROBAR SI ES EL QUE NOSOTROS TENEMOS)
+•	kafkaBroker: localhost:9092
 
 •	kafkaTopic: logs
 
@@ -151,26 +151,17 @@ El frontend es la interfaz visible que permite a los usuarios interactuar con la
 ### 5. API accesible con versionado 
 El versionado en la API asegura la compatibilidad a lo largo del tiempo y permite implementar cambios sin afectar a usuarios de versiones anteriores.En este proyecto, la API está versionada usando un esquema basado en el prefijo de la ruta, asegurando que los clientes puedan consumir recursos de manera predecible.
 
-Ejemplo:
-(PENDIENTE!!!!! )
-•	El archivo de rutas analyticRoute.js y reportRoute.js en el microservicio analytics-Reports o el notificationRoute.js en el microservicio de notifications implementan el versionado explícitamente.
-
 ### 6. Documentación de operaciones API (petición y respuesta)
 La documentación de operaciones de la API es crucial para que los desarrolladores puedan entender y consumir los recursos del sistema de manera correcta. En este proyecto, la documentación describe las peticiones y respuestas de los endpoints del microservicio de Publications (Comments y Reactions). Se detallan los tipos de datos que los usuarios deben enviar y esperar recibir, y se definen las respuestas de error adecuadas.
 
 ### 7. Persistencia con MongoDB o NoSQL 
 La persistencia en una base de datos NoSQL, como MongoDB, permite almacenar y recuperar los datos de manera eficiente. En este proyecto, MongoDB se usa como la base de datos para persistir Publications, Comments y Reactions asociados a los usuarios. A continuación se detallan las evidencias de cómo se implementa la persistencia utilizando MongoDB. 
 
-Ejemplo:
-•	En el archivo connection.js se gestiona la conexión a MongoDB. Se incluye la opción de conectarse a una base de datos en memoria durante las pruebas, lo que permite realizar pruebas unitarias sin necesidad de depender de una base de datos persistente.
-
-### 8. Validación pre-guardado en DB (ej. mongoose) (PENDIENTE, ¿esto es así?
-La validación pre-guardado en la base de datos es una práctica crucial para asegurar que los datos cumplen con ciertos requisitos antes de ser persistidos. Se utiliza Mongoose, una librería de modelado de objetos para MongoDB, que permite implementar validaciones directamente sobre los esquemas de datos. Esto asegura que los datos sean correctos y consistentes antes de ser guardados en la base de datos. 
-Ejemplo:
-•	El archivo reportModel.js define el esquema de los reportes en MongoDB utilizando Mongoose. El esquema incluye validaciones para los campos como userId, type, resourceId y reason. Esto asegura que los datos almacenados en la base de datos cumplan con los requisitos esperados.
+### 8. Validación pre-guardado en DB
+La validación pre-guardado en la base de datos es una práctica crucial para asegurar que los datos cumplen con ciertos requisitos antes de ser persistidos. De enre los métodos de validacion, hemos utilizado Mongoose, una librería de modelado de objetos para MongoDB, que permite implementar validaciones directamente sobre los esquemas de datos.  Además, se ha tenido especial cuidado a la hora de generar los modelos (schemas) para que no se acepten valores no deseados. Esto asegura la consistencia de los datos previo a ser guardados en la base de datos. 
 
 ### 9. Código fuente en GitHub usando GitHub Flow
-Todo el código del proyecto está subido a GitHub y se ha seguido Github flow. Además, se ha hecho uso de Github Actions para compilar código y probar los test
+Todo el código del proyecto está subido a GitHub y se ha seguido Github flow. Además, se ha hecho uso de Github Actions para compilar código y probar los test.
 
 ### 10. Imagen Docker del proyecto
 Para este requisito, se ha utilizado Docker para empaquetar el microservicio de reportes y analíticas en una imagen contenedora. Docker permite crear un entorno aislado donde la aplicación puede ejecutarse sin depender de la infraestructura subyacente, lo que facilita la distribución y ejecución en diferentes entornos. La imagen Docker se construye a partir del archivo Dockerfile, y luego se sube a un repositorio (Docker Hub) mediante GitHub Actions, como se especifica en el archivo docker.yml.
