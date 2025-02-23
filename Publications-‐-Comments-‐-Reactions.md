@@ -1,4 +1,3 @@
-Welcome to the publications wiki!
 # Equipo 2: Antonio Cabrero García y Luis Alfonso de Alarcón Roldán
 
 **Equipos:**
