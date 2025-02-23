@@ -133,13 +133,13 @@ Configuración de Kafka:
 Este sistema de mensajería permite la comunicación asíncrona entre los microservicios de Publications, Logger y otros servicios, garantizando una integración fluida y en tiempo real. Los eventos generados, como la creación o modificación de reportes, son enviados a través de Kafka para su procesamiento y almacenamiento.
 
 ### 3. JWT (Autenticación y Autorización) 
-El microservicio de Publications utiliza JSON Web Tokens (JWT) para manejar la autenticación y autorización de los usuarios. Esto garantiza que solo los usuarios autenticados y autorizados puedan crear, editar, o eliminar Publications dentro del sistema. El uso de JWT permite asegurar el acceso a los datos y funcionalidades del microservicio de manera segura.
+El microservicio de Publications utiliza JSON Web Tokens (JWT) para manejar la autenticación y autorización de los usuarios. Esto garantiza que solo los usuarios autenticados y autorizados puedan crear, editar, o eliminar Publications (Comments y Reactions) dentro del sistema. El uso de JWT permite asegurar el acceso a los datos y funcionalidades del microservicio de manera segura.
 
 Configuración de JWT:
 
 •	Configuración JWT: jwtSecret: horizon-secret
 
-Este enfoque proporciona un sistema robusto de control de acceso, asegurando que los datos sensibles sobre los datos de Publications estén protegidos y accesibles únicamente por usuarios con permisos específicos. Además, se verifica que el token sea válido antes de ejecutar cualquier operación sobre los datos de Publications, protegiendo así las funcionalidades críticas del sistema.
+Este enfoque proporciona un sistema robusto de control de acceso, asegurando que los datos sensibles sobre los datos de Publications (Comments y Reactions) estén protegidos y accesibles únicamente por usuarios con permisos específicos. Además, se verifica que el token sea válido antes de ejecutar cualquier operación sobre los datos de Publications, protegiendo así las funcionalidades críticas del sistema.
 
 ## Requisitos de microservicio básicos
 
@@ -159,14 +159,14 @@ El frontend es la interfaz visible que permite a los usuarios interactuar con la
 El versionado en la API asegura la compatibilidad a lo largo del tiempo y permite implementar cambios sin afectar a usuarios de versiones anteriores.En este proyecto, la API está versionada usando un esquema basado en el prefijo de la ruta, asegurando que los clientes puedan consumir recursos de manera predecible.
 
 Ejemplo:
-(PENDIENTE!!)
+(PENDIENTE!!!!! )
 •	El archivo de rutas analyticRoute.js y reportRoute.js en el microservicio analytics-Reports o el notificationRoute.js en el microservicio de notifications implementan el versionado explícitamente.
 
 ### 6. Documentación de operaciones API (petición y respuesta)
-La documentación de operaciones de la API es crucial para que los desarrolladores puedan entender y consumir los recursos del sistema de manera correcta. En este proyecto, la documentación describe las peticiones y respuestas de los endpoints del microservicio de Publications. Se detallan los tipos de datos que los usuarios deben enviar y esperar recibir, y se definen las respuestas de error adecuadas.
+La documentación de operaciones de la API es crucial para que los desarrolladores puedan entender y consumir los recursos del sistema de manera correcta. En este proyecto, la documentación describe las peticiones y respuestas de los endpoints del microservicio de Publications (Comments y Reactions). Se detallan los tipos de datos que los usuarios deben enviar y esperar recibir, y se definen las respuestas de error adecuadas.
 
 ### 7. Persistencia con MongoDB o NoSQL 
-La persistencia en una base de datos NoSQL, como MongoDB, permite almacenar y recuperar los datos de manera eficiente. En este proyecto, MongoDB se usa como la base de datos para persistir reportes y analíticas asociadas a los usuarios. A continuación se detallan las evidencias de cómo se implementa la persistencia utilizando MongoDB. 
+La persistencia en una base de datos NoSQL, como MongoDB, permite almacenar y recuperar los datos de manera eficiente. En este proyecto, MongoDB se usa como la base de datos para persistir Publications, Comments y Reactions asociados a los usuarios. A continuación se detallan las evidencias de cómo se implementa la persistencia utilizando MongoDB. 
 
 Ejemplo:
 •	En el archivo connection.js se gestiona la conexión a MongoDB. Se incluye la opción de conectarse a una base de datos en memoria durante las pruebas, lo que permite realizar pruebas unitarias sin necesidad de depender de una base de datos persistente.
@@ -184,18 +184,20 @@ Para este requisito, se ha utilizado Docker para empaquetar el microservicio de 
 
 ### 11. Pruebas (positivas y negativas) funciones backend. (PENDIENTE DUDAS)
 Para cumplir con este requisito, se ha implementado un conjunto completo de pruebas automatizadas que cubren tanto los casos de uso positivos como negativos para las funciones del backend. Las pruebas las hemos realizado con las funciones de testeo que trae nuevas NodeJS en lugar de utilizar librerías como Jest o similares, y hemos realizado diferentes paquetes de pruebas para cada recurso, contando con más de veinte. 
+
 Estas pruebas aseguran que las funcionalidades del sistema respondan correctamente ante entradas válidas (pruebas positivas) y manejan adecuadamente los errores y condiciones inválidas (pruebas negativas).
 Durante estas pruebas, se comprueban los componentes internos, es decir, no se accede a la base de datos para obtener los resultados. Por ello, se utilizan Mocks para simular el comportamiento.
 
 (PENDIENTE DUDAS)
 Ejemplos de pruebas creadas para funciones del backend:
+
 Gestión de reportes:
-•	Pruebas Positivas: Se garantiza que los reportes se creen correctamente, que los reportes puedan ser obtenidos por su ID, y que se devuelvan las respuestas correctas con el formato esperado.
-•	Pruebas Negativas: Se verifica que, si se intenta crear un reporte con datos inválidos o si se intenta acceder a un reporte inexistente, el sistema devuelva un código de error apropiado (400, 404, etc.).
+•	Pruebas Positivas: Se garantiza que las Publications, Comments y Reactions se crean correctamente, y por tanto que los documentos anteriormente citados puedan ser obtenidos por su ID, y que se devuelven las respuestas correctas con el formato esperado.
+•	Pruebas Negativas: Se verifica que, si se intenta crear un documento (Publication, Comment o Reaction) con datos inválidos o si se intenta acceder a uno de este tipo de documento se informe que no existe y que el sistema devuelva un código de error apropiado (400, 404, etc.).
 
 (PENDIENTE DUDAS)
 ### 12. Pruebas de integración con la base de datos
-Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de Publicatios, Comments y Reviews, asegurando que la integración con la base de datos sea correcta.
+Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de Publications, Comments y Reactions, asegurando que la integración con la base de datos sea correcta.
 
 Ejemplo:
 •	(PENDIENTE DUDAS) En report.test.js se validan pruebas como, por ejemplo, que un reporte se agrega correctamente a la base de datos cuando se envía una solicitud POST con datos válidos. También se prueban la obtención, actualización y eliminación de reportes para asegurar que estas operaciones interactúan correctamente con la base de datos.
@@ -206,7 +208,7 @@ Ejemplo:
 Se ha implementado un frontend que gestiona las diferentes rutas de cada microservicio, de manera que se cree una interfaz de usuario intuitiva y por la que se puede navegar para acceder a las diferentes funciones que ofrece nuestro microservicio.
 
 ### 2. Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos
-Se incluyen minuciosamente formas de optimización de acceso a datos desde los estados del frontend, de forma que cada vez que hay una escritura, no se vuelve a hacer una petición GET a la API, si no que se actualiza el estado en el frontend con la información escrita (POST, PUT, DELETE). [AÑADIDO]
+Se incluyen minuciosamente formas de optimización de acceso a datos desde los estados del frontend, de forma que cada vez que hay una escritura, no se vuelve a hacer una petición GET a la API, si no que se actualiza el estado en el frontend con la información escrita (POST, PUT, DELETE).
 
 ### 3. Implementar un mecanismo de autenticación basado en JWT o equivalente
 Como se ha comentado anteriormente, se ha utilizado JWT como mecanismo de autenticación y autorización. Esta herramienta nos permite restringir el uso de ciertas funciones para aquellos usuarios que no cumplan determinados requisitos.
