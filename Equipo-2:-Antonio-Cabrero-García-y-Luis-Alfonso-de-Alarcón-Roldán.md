@@ -48,48 +48,48 @@ El microservicio de publicaciones de experiencias, Publications, consta de tres 
 ### Publicaciones:
 
 **`GET`**
-- `/testPublication` :          Listar todas las publicaciones (pruebas)
-- `/publications/:id` :         Recupera una publicación por su ID
-- `/publications/user/:user` :  Lista las publicaciones de un usuario
+- `/v1/testPublication` :          Listar todas las publicaciones (pruebas)
+- `/v1/publications/:id` :         Recupera una publicación por su ID
+- `/v1/publications/user/:user` :  Lista las publicaciones de un usuario
 
 **`POST`**
-- `/publications` :             Crea una publicación
+- `/v1/publications` :             Crea una publicación
 
 **`PUT`**
-- `/publications/:id` :         Modifica una publicación
+- `/v1/publications/:id` :         Modifica una publicación
 
 **`DELETE`**
-- `/publications/:id` :         Borra una publiación
+- `/v1/publications/:id` :         Borra una publiación
 
 ### Comentarios (sobre publicaciones):
 **`GET`**
-- `/testcomments` :             Listar todos los comentarios (pruebas)
-- `/comments/:id` :             Recupera un comentario por su ID
-- `/comments/user/:user` :      Lista todos comentarios de un usuario, buscados por la id de usuario (user)
-- `/comments/publication/:publication` Lista todos los comentarios de una publicación, buscados por la id de publicación (publication)
+- `/v1/testcomments` :             Listar todos los comentarios (pruebas)
+- `/v1/comments/:id` :             Recupera un comentario por su ID
+- `/v1/comments/user/:user` :      Lista todos comentarios de un usuario, buscados por la id de usuario (user)
+- `/v1/comments/publication/:publication` Lista todos los comentarios de una publicación, buscados por la id de publicación (publication)
 
 **`POST`**
-- `/comments` :                 Crea un comentario
+- `/v1/comments` :                 Crea un comentario
 
 **`PUT`**
-- `/comments/:id` :             Modifica un comentario
+- `/v1/comments/:id` :             Modifica un comentario
 
 **`DELETE`**
-- `/comments/:id` :             Borra un comentario
+- `/v1/comments/:id` :             Borra un comentario
 
 ### Reacciones (sobre publicaciones XOR comentario):
 **`GET`**
-- `/testReaction` :             Listar todas las reacciones (pruebas)
-- `/comments/:id/reactions` :   Lista todas las reacciones sobre un comentario, buscados por el id de comentario (id)
-- `/publications/:id/reactions`:Lista todas las reacciones sobre una publicación, buscados por el id de publicación (id)
-- `/user/:id/unseen` :          Lista todas las reacciones de un usuario, por id de usuario (id) **que no han sido visualizadas aún** para así ser consumido por la API de notification
+- `/v1/testReaction` :             Listar todas las reacciones (pruebas)
+- `/v1/comments/:id/reactions` :   Lista todas las reacciones sobre un comentario, buscados por el id de comentario (id)
+- `/v1/publications/:id/reactions`:Lista todas las reacciones sobre una publicación, buscados por el id de publicación (id)
+- `/v1/user/:id/unseen` :          Lista todas las reacciones de un usuario, por id de usuario (id) **que no han sido visualizadas aún** para así ser consumido por la API de notification
 
 **`POST`**
-- `/comments/:id/reaction` :    Crea una reacción sobre un comentario, o la borra en el caso que ya exista, a modo de trigger
-- `/publications/:id/reaction`: Crea una reacción sobre una publicación, o la borra en el caso que ya exista, a modo de trigger
+- `/v1/comments/:id/reaction` :    Crea una reacción sobre un comentario, o la borra en el caso que ya exista, a modo de trigger
+- `/v1/publications/:id/reaction`: Crea una reacción sobre una publicación, o la borra en el caso que ya exista, a modo de trigger
 
 **`PUT`**
-- `/read/reaction/:id` :        Marca una reacción como **vista**, cambiando su **fecha de modificación** para tener constancia de cuándo se vio
+- `/v1/read/reaction/:id` :        Marca una reacción como **vista**, cambiando su **fecha de modificación** para tener constancia de cuándo se vio
 
 ## Swagger
 
