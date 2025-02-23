@@ -172,7 +172,8 @@ Ejemplo:
 •	En el archivo connection.js se gestiona la conexión a MongoDB. Se incluye la opción de conectarse a una base de datos en memoria durante las pruebas, lo que permite realizar pruebas unitarias sin necesidad de depender de una base de datos persistente.
 
 ### 8. Validación pre-guardado en DB (ej. mongoose) (PENDIENTE, ¿esto es así?
-La validación pre-guardado en la base de datos es una práctica crucial para asegurar que los datos cumplen con ciertos requisitos antes de ser persistidos. Se utiliza Mongoose, una librería de modelado de objetos para MongoDB, que permite implementar validaciones directamente sobre los esquemas de datos. Esto asegura que los datos sean correctos y consistentes antes de ser guardados en la base de datos. Ejemplo:
+La validación pre-guardado en la base de datos es una práctica crucial para asegurar que los datos cumplen con ciertos requisitos antes de ser persistidos. Se utiliza Mongoose, una librería de modelado de objetos para MongoDB, que permite implementar validaciones directamente sobre los esquemas de datos. Esto asegura que los datos sean correctos y consistentes antes de ser guardados en la base de datos. 
+Ejemplo:
 •	El archivo reportModel.js define el esquema de los reportes en MongoDB utilizando Mongoose. El esquema incluye validaciones para los campos como userId, type, resourceId y reason. Esto asegura que los datos almacenados en la base de datos cumplan con los requisitos esperados.
 
 ### 9. Código fuente en GitHub usando GitHub Flow
@@ -195,6 +196,7 @@ Gestión de reportes:
 (PENDIENTE DUDAS)
 ### 12. Pruebas de integración con la base de datos
 Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de Publicatios, Comments y Reviews, asegurando que la integración con la base de datos sea correcta.
+
 Ejemplo:
 •	(PENDIENTE DUDAS) En report.test.js se validan pruebas como, por ejemplo, que un reporte se agrega correctamente a la base de datos cuando se envía una solicitud POST con datos válidos. También se prueban la obtención, actualización y eliminación de reportes para asegurar que estas operaciones interactúan correctamente con la base de datos.
 
