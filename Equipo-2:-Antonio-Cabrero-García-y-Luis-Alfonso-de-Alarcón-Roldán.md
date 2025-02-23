@@ -137,7 +137,7 @@ Este enfoque proporciona un sistema robusto de control de acceso, asegurando que
 ## Requisitos de microservicio básicos
 
 ### 1. API REST con Métodos HTTP Estándar y Manejo de Errores Personalizados 
-Ambos microservicios ofrecen una API RESTful que emplea los métodos HTTP estándar: GET, POST, PUT y DELETE para interactuar con los recursos, como las analíticas, los usuarios y las notificaciones. Estos métodos están diseñados para permitir realizar las operaciones básicas de CRUD (Crear, Leer, Actualizar, Eliminar) de forma eficiente y clara.
+Ambos microservicios ofrecen una API RESTful que emplea los métodos HTTP estándar: GET, POST, PUT y DELETE para interactuar con otros recursos, como las analíticas, los usuarios y las notificaciones. Estos métodos están diseñados para permitir realizar las operaciones básicas de CRUD (Crear, Leer, Actualizar, Eliminar) de forma eficiente y clara.
 Además, la API incluye un manejo robusto de errores utilizando códigos de estado HTTP específicos y errores personalizados, lo que facilita la identificación de problemas y mejora la experiencia del usuario.
 
 ### 2. Mecanismo de autenticación 
@@ -165,7 +165,7 @@ La validación pre-guardado en la base de datos es una práctica crucial para as
 Todo el código del proyecto está subido a GitHub y se ha seguido Github flow. Además, se ha hecho uso de Github Actions para compilar código y probar los test.
 
 ### 10. Imagen Docker del proyecto
-Para este requisito, se ha utilizado Docker para empaquetar el microservicio de reportes y analíticas en una imagen contenedora. Docker permite crear un entorno aislado donde la aplicación puede ejecutarse sin depender de la infraestructura subyacente, lo que facilita la distribución y ejecución en diferentes entornos. La imagen Docker se construye a partir del archivo Dockerfile, y luego se sube a un repositorio (Docker Hub) mediante GitHub Actions, como se especifica en el archivo docker.yml.
+Para este requisito, se ha utilizado Docker para empaquetar el microservicio de Publications en una imagen contenedora. Docker permite crear un entorno aislado donde la aplicación puede ejecutarse sin depender de la infraestructura subyacente, lo que facilita la distribución y ejecución en diferentes entornos. La imagen Docker se construye a partir del archivo Dockerfile, y luego se sube a un repositorio (Docker Hub) mediante GitHub Actions, todo esto especificado en el archivo docker.yml.
 
 ### 11. Pruebas de los endpoints en el backend
 Para cumplir con este requisito, se ha implementado un conjunto completo de pruebas automatizadas que cubren tanto los casos de uso positivos como negativos para las funciones del backend. Las pruebas las hemos realizado con las funciones de testeo que trae nuevas NodeJS en lugar de utilizar librerías como Jest o similares, y hemos realizado diferentes paquetes de pruebas para cada recurso, contando con más de veinte. 
