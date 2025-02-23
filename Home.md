@@ -36,11 +36,18 @@ Los principales componentes de la aplicación incluyen:
 
 Cada equipo se encarga de desarrollar y mantener su respectivo microservicio, asegurando una integración coherente y eficiente dentro del ecosistema Horizon Clouds.
 
-# publications (micro-servicio ; backend)
+## Descomposicion de microservicios
+![FIS_Horizons_Equipo](https://github.com/user-attachments/assets/bc5606e7-7232-4408-a6a3-60fef8affcdc)
 
+
+## Diagrama de arquitectura
+![FIS_Horizons_arquitectura](https://github.com/user-attachments/assets/8de48d6c-3d2f-4ef7-9e5d-08f7f8473296)
+
+# Descripción de las APIs Rest del equipo 2
+## publications (micro-servicio ; backend)
 ---
 
-## Project Structure
+## Estructura del proyecto
 Layout del proyecto, las partes en azul son los ficheros añadidos/modificados de la plantilla.
 
 ```diff
