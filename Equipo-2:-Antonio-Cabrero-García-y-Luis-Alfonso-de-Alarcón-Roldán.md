@@ -200,10 +200,11 @@ Como se ha comentado anteriormente, se ha utilizado JWT como mecanismo de autent
 
 ## Requisitos de aplicación avanzados
 
-- # Hacer uso de un sistema de comunicación asíncrono mediante un sistema de cola de mensajes para todos los microservicios.
+### Hacer uso de un sistema de comunicación asíncrono mediante un sistema de cola de mensajes para todos los microservicios.
 - Se ha utilizado Kafka como sistema de comunicación asíncrono.
-- # Disponer el API REST documentado con swagger (OpenAPI).
 
-## Vídeo de demostración 
+### Disponer el API REST documentado con swagger (OpenAPI).
+
+### Vídeo de demostración 
 [Enlace al vídeo]( https://uses0-my.sharepoint.com/:v:/g/personal/luiderol_alum_us_es/EUidxg-8jAJNohhtYK9NPnsB6t02kRD3m5rIaCc79W1xww)
 
