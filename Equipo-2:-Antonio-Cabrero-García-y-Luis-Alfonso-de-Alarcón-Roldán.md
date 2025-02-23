@@ -199,13 +199,14 @@ Ejemplo:
 •	(PENDIENTE DUDAS) En report.test.js se validan pruebas como, por ejemplo, que un reporte se agrega correctamente a la base de datos cuando se envía una solicitud POST con datos válidos. También se prueban la obtención, actualización y eliminación de reportes para asegurar que estas operaciones interactúan correctamente con la base de datos.
 
 ## Requisitos de microservicio avanzados
-## 1. Implementar un frontend con rutas y navegación
+
+### 1. Implementar un frontend con rutas y navegación
 Se ha implementado un frontend que gestiona las diferentes rutas de cada microservicio, de manera que se cree una interfaz de usuario intuitiva y por la que se puede navegar para acceder a las diferentes funciones que ofrece nuestro microservicio.
 
-## 2. Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos
+### 2. Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos
 Se incluyen minuciosamente formas de optimización de acceso a datos desde los estados del frontend, de forma que cada vez que hay una escritura, no se vuelve a hacer una petición GET a la API, si no que se actualiza el estado en el frontend con la información escrita (POST, PUT, DELETE). [AÑADIDO]
 
-## 3. Implementar un mecanismo de autenticación basado en JWT o equivalente
+### 3. Implementar un mecanismo de autenticación basado en JWT o equivalente
 Como se ha comentado anteriormente, se ha utilizado JWT como mecanismo de autenticación y autorización. Esta herramienta nos permite restringir el uso de ciertas funciones para aquellos usuarios que no cumplan determinados requisitos.
 
 ## Requisitos de aplicación avanzados
