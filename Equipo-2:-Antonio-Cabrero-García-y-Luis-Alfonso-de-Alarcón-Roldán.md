@@ -34,64 +34,17 @@ Los principales componentes de la aplicación incluyen:
 Cada equipo se encarga de desarrollar y mantener su respectivo microservicio, asegurando una integración coherente y eficiente dentro del ecosistema Horizon Clouds.
 
 ## Descomposicion de microservicios
-![FIS_Horizons_Equipo](https://github.com/user-attachments/assets/bc5606e7-7232-4408-a6a3-60fef8affcdc)
-
+![401234330-eb27544a-4f65-45b3-b7a8-c187dd9deec6](https://github.com/user-attachments/assets/52ba9bce-5af5-4234-a74c-2a3378cb76e1)
 
 ## Diagrama de arquitectura
-![FIS_Horizons_arquitectura](https://github.com/user-attachments/assets/8de48d6c-3d2f-4ef7-9e5d-08f7f8473296)
+![401217034-a7f22f44-c3a4-472d-a67c-d8c99b59e78e](https://github.com/user-attachments/assets/99ae7d54-12d8-4ed1-9e44-514f54771d3c)
+
 
 # Descripción de las APIs Rest del equipo 2
 ## publications (micro-servicio ; backend)
 ---
 
 ## Estructura del proyecto
-Layout del proyecto, las partes en azul son los ficheros añadidos/modificados de la plantilla.
-
-```diff
-.
-├── src                          # Source code
-│   ├── api
-│   │   └── oas.yaml             # API documentation in OpenAPI format
-│   ├── controllers 
-│   │   └──@@ commentController.js @@
-│   │   └── exampleController.js
-│   │   └──@@ publicationController.js @@
-│   │   └──@@ reactionController.js @@
-│   ├── middlewares
-│   ├── models
-│   │   └──@@ commentModel.js @@     # Mongoose model (comentarios en publicación)
-│   │   └── exampleModel.js      # Mongoose model (example provided)
-│   │   └──@@ publicationModel.js @@ # Mongoose model (publicación)
-│   │   └──@@ reactionModel.js @@    # Mongoose model (reacciones en general)
-│   ├── requests
-│   │   └──@@ comments.rest @@       # Peticiones REST (comentarios)
-│   │   └──@@ publication.rest @@    # Peticiones REST (publicaciones)
-│   │   └──@@ reactions.rest @@      # Peticiones REST (reacciones)
-│   ├── routes
-│   │   └──@@ commentRoute.js @@     # API route definitions
-│   │   └── exampleRoute.js      # API route definitions
-│   │   └──@@ publicationRoute.js @@ # API route definitions
-│   │   └──@@ reactionRoute.js @@    # API route definitions
-│   ├── services
-│   │   └──@@ commentService.js @@
-│   │   └── exampleModel.js
-│   │   └──@@ publicationService.js @@
-│   │   └──@@ reactionService.js @@
-│   ├── test                     # Unit and integration tests
-│   │   ├── example.test.js
-│   │   └── setup.test.js
-│   ├── utils
-│   ├──@@ server.js @@               # Main server file
-│   └── swagger.js               # Swagger setup for API documentation
-├── Dockerfile                   # Docker configuration for containerization
-├── LICENSE                      # License file
-├── README.md                    # Documentation
-├── nodemon.json                 # Nodemon configuration for auto-restarts
-├── package.json                 # Project dependencies and scripts
-└── projectstructurefoldersandfiles.md  # File detailing the folder structure
-```
-
----
 
 ## API ENDPOINTS
 
@@ -133,12 +86,18 @@ Layout del proyecto, las partes en azul son los ficheros añadidos/modificados d
 **`PUT`**
 - `/read/reaction/:id` :        Marca una reacción como **vista**, cambiando su **fecha de modificación** para tener constancia de cuándo se vio
 
+## Swagger
 
----
+![FIS_Horizons_Swagger_Publications](https://github.com/user-attachments/assets/a4741ad8-fb96-4491-b030-52e7f2c1a9cd)
+![FIS_Horizons_Swagger_Comments](https://github.com/user-attachments/assets/cc733f20-3968-463e-a8c8-84fa72d59034)
+![FIS_Horizons_Swagger_Reactions](https://github.com/user-attachments/assets/17578aa6-2ca8-4722-8391-737bb26b5baa)
 
-## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+## esquemas
 
----
+![FIS_Horizons_Schemas](https://github.com/user-attachments/assets/e07e6c3b-07ff-4e3f-9419-1176008e98dd)
 
-By following these steps, you should have a functional Product Management microservice up and running. This example covers the setup for managing products, but you can use the same structure and process to build any other microservice for the HorizonClouds project or other MERN-based applications
+
+## Vídeo de demostración 
+
+[Enlace al vídeo]( https://uses0-my.sharepoint.com/:v:/g/personal/luiderol_alum_us_es/EUidxg-8jAJNohhtYK9NPnsB6t02kRD3m5rIaCc79W1xww)
+
