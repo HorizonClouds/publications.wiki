@@ -176,10 +176,13 @@ Durante estas pruebas, se comprueban los componentes internos, es decir, no se a
 Ejemplos de pruebas creadas para funciones del backend:
 
 Gestión de reportes:
-•	Pruebas Positivas: Se garantiza que las Publications, Comments y Reactions se crean correctamente, y por tanto que los documentos anteriormente citados puedan ser obtenidos por su ID, y que se devuelven las respuestas correctas con el formato esperado.
+
+•	Pruebas Positivas: Se garantiza que las Publications, Comments y Reactions se crean correctamente, y por tanto que los documentos anteriormente 
+citados puedan ser obtenidos por su ID, y que se devuelven las respuestas correctas con el formato esperado.
+
 •	Pruebas Negativas: Se verifica que, si se intenta crear un documento (Publication, Comment o Reaction) con datos inválidos o si se intenta acceder a uno de este tipo de documento se informe que no existe y que el sistema devuelva un código de error apropiado (400, 404, etc.).
 
-(PENDIENTE DUDAS)
+
 ### 12. Pruebas de integración con la base de datos
 Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de Publications, Comments y Reactions, asegurando que la integración con la base de datos sea correcta.
 
