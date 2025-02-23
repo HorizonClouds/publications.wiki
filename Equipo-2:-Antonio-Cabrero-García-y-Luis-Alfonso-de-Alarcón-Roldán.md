@@ -183,9 +183,6 @@ Gestión de reportes:
 ### 12. Pruebas de integración con la base de datos
 Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de Publications, Comments y Reactions, asegurando que la integración con la base de datos sea correcta.
 
-Ejemplo:
-•	(PENDIENTE DUDAS) En report.test.js se validan pruebas como, por ejemplo, que un reporte se agrega correctamente a la base de datos cuando se envía una solicitud POST con datos válidos. También se prueban la obtención, actualización y eliminación de reportes para asegurar que estas operaciones interactúan correctamente con la base de datos.
-
 ## Requisitos de microservicio avanzados
 
 ### 1. Implementar un frontend con rutas y navegación
