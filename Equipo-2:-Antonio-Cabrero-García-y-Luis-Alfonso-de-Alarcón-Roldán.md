@@ -39,14 +39,11 @@ Cada equipo se encarga de desarrollar y mantener su respectivo microservicio, as
 ## Diagrama de arquitectura
 ![401217034-a7f22f44-c3a4-472d-a67c-d8c99b59e78e](https://github.com/user-attachments/assets/99ae7d54-12d8-4ed1-9e44-514f54771d3c)
 
+## Descripción general de la funcionalidad 
 
-# Descripción de las APIs Rest del equipo 2
-## publications (micro-servicio ; backend)
----
+El microservicio de publicaciones de experiencias, Publications, consta de tres elementos claves para que los usuarios puedan mostrar en la comunidad de Horizon sus viajes y destinos en los que han pasado sus vacaciones. Estos tres elementos clave son publicar estos destinos a donde han viajado, comentar sobre los destinos que hay en Horizons y poder dar feedback a modo de reacción a cada una de las publicaciones o comentarios.  
 
-## Estructura del proyecto
-
-## API ENDPOINTS
+## API
 
 ### Publicaciones:
 
@@ -54,10 +51,13 @@ Cada equipo se encarga de desarrollar y mantener su respectivo microservicio, as
 - `/testPublication` :          Listar todas las publicaciones (pruebas)
 - `/publications/:id` :         Recupera una publicación por su ID
 - `/publications/user/:user` :  Lista las publicaciones de un usuario
+
 **`POST`**
 - `/publications` :             Crea una publicación
+
 **`PUT`**
 - `/publications/:id` :         Modifica una publicación
+
 **`DELETE`**
 - `/publications/:id` :         Borra una publiación
 
@@ -67,10 +67,13 @@ Cada equipo se encarga de desarrollar y mantener su respectivo microservicio, as
 - `/comments/:id` :             Recupera un comentario por su ID
 - `/comments/user/:user` :      Lista todos comentarios de un usuario, buscados por la id de usuario (user)
 - `/comments/publication/:publication` Lista todos los comentarios de una publicación, buscados por la id de publicación (publication)
+
 **`POST`**
 - `/comments` :                 Crea un comentario
+
 **`PUT`**
 - `/comments/:id` :             Modifica un comentario
+
 **`DELETE`**
 - `/comments/:id` :             Borra un comentario
 
@@ -80,9 +83,11 @@ Cada equipo se encarga de desarrollar y mantener su respectivo microservicio, as
 - `/comments/:id/reactions` :   Lista todas las reacciones sobre un comentario, buscados por el id de comentario (id)
 - `/publications/:id/reactions`:Lista todas las reacciones sobre una publicación, buscados por el id de publicación (id)
 - `/user/:id/unseen` :          Lista todas las reacciones de un usuario, por id de usuario (id) **que no han sido visualizadas aún** para así ser consumido por la API de notification
+
 **`POST`**
 - `/comments/:id/reaction` :    Crea una reacción sobre un comentario, o la borra en el caso que ya exista, a modo de trigger
 - `/publications/:id/reaction`: Crea una reacción sobre una publicación, o la borra en el caso que ya exista, a modo de trigger
+
 **`PUT`**
 - `/read/reaction/:id` :        Marca una reacción como **vista**, cambiando su **fecha de modificación** para tener constancia de cuándo se vio
 
