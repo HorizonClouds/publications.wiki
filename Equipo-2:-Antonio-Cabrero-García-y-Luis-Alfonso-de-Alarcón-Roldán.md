@@ -77,7 +77,7 @@ El microservicio de publicaciones de experiencias, Publications, consta de tres 
 **`DELETE`**
 - `/v1/comments/:id` :             Borra un comentario
 
-### Reacciones (sobre publicaciones XOR comentario):
+### Reacciones:
 **`GET`**
 - `/v1/testReaction` :             Listar todas las reacciones (pruebas)
 - `/v1/comments/:id/reactions` :   Lista todas las reacciones sobre un comentario, buscados por el id de comentario (id)
@@ -146,7 +146,8 @@ Ambos microservicios utilizan JWT (JSON Web Tokens) para verificar la identidad 
 ### 3. Frontend para realizar todas las operaciones de la API
 El frontend es la interfaz visible que permite a los usuarios interactuar con la API. Es lo más intuitiva posible, de modo que no se requiera un alto nivel de conocimiento por parte del usuario.
 
-### 4. Despliegue accesible desde la nube (PENDIENTE)
+### 4. Despliegue accesible desde la nube
+Se hace un despliegue común de todos los microservicios en contenedores alojados en la nube.
 
 ### 5. API accesible con versionado 
 El versionado en la API asegura la compatibilidad a lo largo del tiempo y permite implementar cambios sin afectar a usuarios de versiones anteriores.En este proyecto, la API está versionada usando un esquema basado en el prefijo de la ruta, asegurando que los clientes puedan consumir recursos de manera predecible.
