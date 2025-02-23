@@ -109,7 +109,7 @@ También hemos integrado Mongo Atlas, lo que permite que los datos se almacenen 
 
 
 ## Características del microservicio
-El microservicio de Publications hace uso de servicios externos por los cuales guarda los datos en la nube, gestiona una cola de mensajes y autentica a los usuarios. Estos servicios son los definidos a continuación:
+El microservicio de Publications hace uso de servicios externos que le permiten guardar sus datos en la nube, gestionar una cola de mensajes y autenticar a los usuarios. Estos servicios son los definidos a continuación:
 
 ### 1. MongoDB (Base de Datos)
 MongoDB es el motor de base de datos NoSQL empleada para guardar información vinculada al módulo de Publications (publicaciones, comentarios y reacciones) de los usuarios.
@@ -121,6 +121,7 @@ También hemos integrado Mongo Atlas, lo que permite que los datos se almacenen 
 Kafka es una plataforma de procesamiento de eventos que se utiliza para la transmisión de datos en tiempo real entre microservicios. El microservicio de Publications está configurado para emitir eventos relacionados con la creación, actualización y eliminación de publicaciones, comentarios y revisiones. Además, Kafka también se utiliza para la integración en tiempo real con otros microservicios como Logger y otros servicios relacionados.
 
 Configuración de Kafka:
+
 •	kafkaEnabled: true
 
 •	kafkaBroker: localhost:9092 (PENDIENTE !! COMPROBAR SI ES EL QUE NOSOTROS TENEMOS)
@@ -132,13 +133,13 @@ Configuración de Kafka:
 Este sistema de mensajería permite la comunicación asíncrona entre los microservicios de Publications, Logger y otros servicios, garantizando una integración fluida y en tiempo real. Los eventos generados, como la creación o modificación de reportes, son enviados a través de Kafka para su procesamiento y almacenamiento.
 
 ### 3. JWT (Autenticación y Autorización) 
-El microservicio de Publications utiliza JSON Web Tokens (JWT) para manejar la autenticación y autorización de los usuarios. Esto garantiza que solo los usuarios autenticados y autorizados puedan crear, editar, o eliminar reportes y analíticas dentro del sistema. El uso de JWT permite asegurar el acceso a los datos y funcionalidades del microservicio de manera segura.
+El microservicio de Publications utiliza JSON Web Tokens (JWT) para manejar la autenticación y autorización de los usuarios. Esto garantiza que solo los usuarios autenticados y autorizados puedan crear, editar, o eliminar Publications dentro del sistema. El uso de JWT permite asegurar el acceso a los datos y funcionalidades del microservicio de manera segura.
 
 Configuración de JWT:
 
 •	Configuración JWT: jwtSecret: horizon-secret
 
-Este enfoque proporciona un sistema robusto de control de acceso, asegurando que los datos sensibles sobre los datos de Publicationsestén protegidos y accesibles únicamente por usuarios con permisos específicos. Además, se verifica que el token sea válido antes de ejecutar cualquier operación sobre los reportes o las analíticas, protegiendo así las funcionalidades críticas del sistema.
+Este enfoque proporciona un sistema robusto de control de acceso, asegurando que los datos sensibles sobre los datos de Publications estén protegidos y accesibles únicamente por usuarios con permisos específicos. Además, se verifica que el token sea válido antes de ejecutar cualquier operación sobre los datos de Publications, protegiendo así las funcionalidades críticas del sistema.
 
 ## Requisitos de microservicio básicos
 
@@ -158,10 +159,11 @@ El frontend es la interfaz visible que permite a los usuarios interactuar con la
 El versionado en la API asegura la compatibilidad a lo largo del tiempo y permite implementar cambios sin afectar a usuarios de versiones anteriores.En este proyecto, la API está versionada usando un esquema basado en el prefijo de la ruta, asegurando que los clientes puedan consumir recursos de manera predecible.
 
 Ejemplo:
+(PENDIENTE!!)
 •	El archivo de rutas analyticRoute.js y reportRoute.js en el microservicio analytics-Reports o el notificationRoute.js en el microservicio de notifications implementan el versionado explícitamente.
 
 ### 6. Documentación de operaciones API (petición y respuesta)
-La documentación de operaciones de la API es crucial para que los desarrolladores puedan entender y consumir los recursos del sistema de manera correcta. En este proyecto, la documentación describe las peticiones y respuestas de los endpoints del microservicio de publications. Se detallan los tipos de datos que los usuarios deben enviar y esperar recibir, y se definen las respuestas de error adecuadas.
+La documentación de operaciones de la API es crucial para que los desarrolladores puedan entender y consumir los recursos del sistema de manera correcta. En este proyecto, la documentación describe las peticiones y respuestas de los endpoints del microservicio de Publications. Se detallan los tipos de datos que los usuarios deben enviar y esperar recibir, y se definen las respuestas de error adecuadas.
 
 ### 7. Persistencia con MongoDB o NoSQL 
 La persistencia en una base de datos NoSQL, como MongoDB, permite almacenar y recuperar los datos de manera eficiente. En este proyecto, MongoDB se usa como la base de datos para persistir reportes y analíticas asociadas a los usuarios. A continuación se detallan las evidencias de cómo se implementa la persistencia utilizando MongoDB. 
@@ -192,7 +194,7 @@ Gestión de reportes:
 
 (PENDIENTE DUDAS)
 ### 12. Pruebas de integración con la base de datos
-Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de reportes y analíticas, asegurando que la integración con la base de datos sea correcta.
+Se ha implementado un conjunto robusto de pruebas de integración para garantizar la correcta interacción entre el backend y la base de datos. Para ello, se ha utilizado MongoDB Memory Server, que proporciona un entorno de base de datos MongoDB en memoria, ideal para realizar pruebas sin afectar una base de datos real. Estas pruebas cubren los escenarios de creación, lectura, actualización y eliminación de Publicatios, Comments y Reviews, asegurando que la integración con la base de datos sea correcta.
 Ejemplo:
 •	(PENDIENTE DUDAS) En report.test.js se validan pruebas como, por ejemplo, que un reporte se agrega correctamente a la base de datos cuando se envía una solicitud POST con datos válidos. También se prueban la obtención, actualización y eliminación de reportes para asegurar que estas operaciones interactúan correctamente con la base de datos.
 
