@@ -167,7 +167,7 @@ Todo el código del proyecto está subido a GitHub y se ha seguido Github flow. 
 ### 10. Imagen Docker del proyecto
 Para este requisito, se ha utilizado Docker para empaquetar el microservicio de reportes y analíticas en una imagen contenedora. Docker permite crear un entorno aislado donde la aplicación puede ejecutarse sin depender de la infraestructura subyacente, lo que facilita la distribución y ejecución en diferentes entornos. La imagen Docker se construye a partir del archivo Dockerfile, y luego se sube a un repositorio (Docker Hub) mediante GitHub Actions, como se especifica en el archivo docker.yml.
 
-### 11. Pruebas (positivas y negativas) funciones backend
+### 11. Pruebas de los endpoints en el backend
 Para cumplir con este requisito, se ha implementado un conjunto completo de pruebas automatizadas que cubren tanto los casos de uso positivos como negativos para las funciones del backend. Las pruebas las hemos realizado con las funciones de testeo que trae nuevas NodeJS en lugar de utilizar librerías como Jest o similares, y hemos realizado diferentes paquetes de pruebas para cada recurso, contando con más de veinte. 
 
 Estas pruebas aseguran que las funcionalidades del sistema respondan correctamente ante entradas válidas (pruebas positivas) y manejan adecuadamente los errores y condiciones inválidas (pruebas negativas).
